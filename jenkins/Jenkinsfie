@@ -1,0 +1,65 @@
+
+pipeline {
+    agent any
+
+    environment {
+        AWS_REGION = 'us-east-1'
+        EKS_CLUSTER = 'employee-leave-eks'
+        NAMESPACE = 'employee-leave'
+        ECR_FRONTEND = 'employee-leave-frontend'
+        ECR_BACKEND = 'employee-leave-backend'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Backend Tests') {
+            steps {
+                dir('backend') {
+                    sh 'npm ci'
+                    sh 'npm test'
+                }
+            }
+        }
+
+        stage('Build Docker Images') {
+            steps {
+                sh '''
+                  docker build -t $ECR_BACKEND:$BUILD_NUMBER ./backend
+                  docker build -t $ECR_FRONTEND:$BUILD_NUMBER ./frontend
+                '''
+            }
+        }
+
+        stage('Push Images') {
+            steps {
+                sh '''
+                  echo "ECR login and image push will use the Jenkins EC2 IAM role."
+                  # Authenticate to ECR and push both images here.
+                '''
+            }
+        }
+
+        stage('Deploy to EKS') {
+            steps {
+                sh '''
+                  aws eks update-kubeconfig \
+                    --region $AWS_REGION \
+                    --name $EKS_CLUSTER
+
+                  # Update image references and deploy manifests here.
+                  kubectl apply -f k8s/namespace.yaml
+                  kubectl apply -f k8s/
+                  kubectl rollout status deployment/backend \
+                    -n $NAMESPACE
+                  kubectl rollout status deployment/frontend \
+                    -n $NAMESPACE
+                '''
+            }
+        }
+    }
+}

@@ -1,0 +1,13 @@
+# TEMPLATE ONLY. Do not apply this file with placeholder values.
+# Prefer External Secrets / Secrets Store CSI + AWS Secrets Manager for production.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: employee-leave-backend-secret
+  namespace: employee-leave
+type: Opaque
+stringData:
+  DB_HOST: "REPLACE_WITH_RDS_ENDPOINT"
+  DB_USER: "leaveadmin"
+  DB_PASSWORD: "REPLACE_WITH_SECRET"
+  JWT_SECRET: "REPLACE_WITH_LONG_RANDOM_SECRET"
