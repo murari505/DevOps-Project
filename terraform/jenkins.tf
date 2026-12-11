@@ -27,21 +27,8 @@ resource "aws_security_group" "jenkins" {
   }
 }
 
-data "aws_ami" "al2023" {
-  most_recent = true
-  owners      = ["amazon"]
-  filter {
-    name   = "name"
-    values = ["al2023-ami-*-x86_64"]
-  }
-  filter {
-    name   = "state"
-    values = ["available"]
-  }
-}
-
 resource "aws_instance" "jenkins" {
-  ami                         = data.aws_ami.al2023.id
+  ami                         = var.jenkins_ami_id
   instance_type               = var.jenkins_instance_type
   subnet_id                   = module.vpc.public_subnets[0]
   vpc_security_group_ids      = [aws_security_group.jenkins.id]

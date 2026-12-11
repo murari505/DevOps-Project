@@ -23,7 +23,9 @@ module "eks" {
 
   eks_managed_node_groups = {
     default = {
-      name           = "${var.project_name}-${var.environment}-nodes"
+      name                     = "el-dev-nodes"
+      iam_role_name            = "el-dev-nodes-role"
+      iam_role_use_name_prefix = false
       instance_types = var.eks_node_instance_types
       min_size       = var.eks_node_min_size
       max_size       = var.eks_node_max_size

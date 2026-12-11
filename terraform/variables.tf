@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "AWS region for this project."
   type        = string
-  default     = "us-east-1"
+  default     = "ap-southeast-2"
 }
 
 variable "project_name" {
@@ -20,9 +20,9 @@ variable "vpc_cidr" {
 }
 
 variable "availability_zones" {
-  description = "Use two or more AZs in us-east-1."
+  description = "Use two or more AZs in ap-southeast-2."
   type        = list(string)
-  default     = ["us-east-1a", "us-east-1b"]
+  default     = ["ap-southeast-2a", "ap-southeast-2b"]
 }
 
 variable "public_subnets" {
@@ -37,6 +37,11 @@ variable "private_subnets" {
 
 variable "admin_cidr" {
   description = "Your public IPv4 address in CIDR form, e.g. 203.0.113.10/32. Restricts Jenkins UI and EKS API access."
+  type        = string
+}
+
+variable "jenkins_ami_id" {
+  description = "Approved Amazon Linux 2023 x86_64 AMI ID for ap-southeast-2. Required because this account SCP denies ec2:DescribeImages."
   type        = string
 }
 

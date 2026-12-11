@@ -12,7 +12,7 @@ terraform {
 #   backend "s3" {
 #     bucket       = "REPLACE-WITH-UNIQUE-TF-STATE-BUCKET"
 #     key          = "employee-leave/dev/terraform.tfstate"
-#     region       = "us-east-1"
+#     region       = "ap-southeast-2"
 #     encrypt      = true
 #     use_lockfile = true
 #   }
