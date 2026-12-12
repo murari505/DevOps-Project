@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: FRONTEND_ECR_IMAGE
+          image: 063487530809.dkr.ecr.ap-southeast-2.amazonaws.com/employee-leave-frontend:test
           ports:
             - containerPort: 80

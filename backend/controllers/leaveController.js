@@ -176,7 +176,7 @@ const approveLeave = async (req, res) => {
         const result =
             await updateLeaveStatus(
                 req.params.id,
-                "Approved"
+                "approved"
             );
 
 
@@ -211,7 +211,7 @@ const rejectLeave = async (req, res) => {
         const result =
             await updateLeaveStatus(
                 req.params.id,
-                "Rejected"
+                "rejected"
             );
 
 

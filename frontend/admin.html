@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Employee Leave Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+            color: #222;
+        }
+        header {
+            background: #17365d;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        button, .link-button {
+            border: 0;
+            border-radius: 5px;
+            padding: 9px 13px;
+            cursor: pointer;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .approve { background: #198754; }
+        .reject { background: #dc3545; }
+        .refresh { background: #0d6efd; }
+        .logout { background: #6c757d; }
+        button:disabled { opacity: .55; cursor: not-allowed; }
+        #message {
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .table-wrap { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+            vertical-align: top;
+        }
+        th { background: #edf1f7; }
+        .pending { color: #b77900; font-weight: bold; }
+        .approved { color: #198754; font-weight: bold; }
+        .rejected { color: #dc3545; font-weight: bold; }
+        @media (max-width: 600px) {
+            header { padding: 16px; }
+            main { margin: 15px auto; }
+            .panel { padding: 14px; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div>
+        <h2>Admin Dashboard</h2>
+        <div>Employee Leave Management</div>
+    </div>
+    <div class="actions">
+        <a class="link-button refresh" href="dashboard.html">Employee Dashboard</a>
+        <button class="logout" id="logoutButton">Logout</button>
+    </div>
+</header>
+
+<main>
+    <section class="panel">
+        <h2>Employee Leave Requests</h2>
+        <button class="refresh" id="refreshButton">Refresh Requests</button>
+        <p id="message" role="status">Loading leave requests...</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Employee</th>
+                        <th>Department</th>
+                        <th>Leave Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="leaveRequests">
+                    <tr><td colspan="9">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
